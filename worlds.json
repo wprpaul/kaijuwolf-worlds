@@ -1,0 +1,16 @@
+{
+  "siteName": "KaijuWolf",
+  "tagline": "Minecraft worlds you can download and play.",
+
+  "worlds": [
+    {
+      "name": "New World",
+      "version": "26.3",
+      "size": "16 MB",
+      "mods": "Fabric Loader, Fabric API, GeckoLib, Mielon's The Sift 2.0.6",
+      "story": "My survival world with The Sift dimension added. It's on Hard mode, and my base is still in progress.",
+      "picture": "",
+      "download": "downloads/kaijuwolf-new-world.zip"
+    }
+  ]
+}

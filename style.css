@@ -1,0 +1,80 @@
+/* CSS = the paint. It says how everything LOOKS. */
+
+/* Change a color here and it changes on the whole site. */
+:root {
+  --pink: #c90065;
+  --blossom: #ff7fc0;
+  --mint: #7fffb2;
+  --night: #101019;
+  --panel: #1a1a2e;
+  --line: #34344f;
+  --text: #f2f2f7;
+  --soft: #b0b0c8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+}
+a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+
+/* ---------- top picture ---------- */
+.hero { position: relative; height: min(76vh, 600px); min-height: 440px; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+#heroArt { position: absolute; inset: 0; }
+.hero-text { position: relative; max-width: 1080px; margin: 0 auto; padding: 64px 24px 0; }
+h1, h2, h3 { font-family: VT323, monospace; font-weight: 400; line-height: 1; margin: 0; }
+h1 { font-size: clamp(48px, 14vw, 148px); color: #fff; text-shadow: 5px 5px 0 var(--pink); }
+#tagline { margin: 12px 0 24px; font-size: 18px; font-weight: 600; max-width: 24em; }
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: inset -4px -4px 0 #0004, inset 4px 4px 0 #ffffff38; /* blocky Minecraft button edge */
+}
+.button:hover { background: #e00a78; }
+.button:active { box-shadow: inset 4px 4px 0 #0004; }
+
+/* ---------- world cards ---------- */
+main { max-width: 1080px; margin: 0 auto; padding: 64px 24px; }
+h2 { font-size: 46px; margin-bottom: 20px; }
+.world-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.world { background: var(--panel); border: 2px solid var(--line); display: flex; flex-direction: column; }
+.world:hover { border-color: var(--blossom); }
+.world .art { aspect-ratio: 16 / 9; overflow: hidden; }
+.world .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.world .info { padding: 22px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.world h3 { font-size: 36px; overflow-wrap: anywhere; }
+.facts { color: var(--mint); font-weight: 600; font-size: 14px; margin: 6px 0 0; }
+.story { color: var(--soft); margin: 12px 0 22px; }
+.mods { font-size: 14px; margin: 0 0 22px; }
+.world .button, .world .soon { margin-top: auto; }
+.soon { color: var(--blossom); font-weight: 800; padding: 12px 0; }
+
+/* The first world gets the big spot */
+.world:first-child { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .world:first-child { flex-direction: row; }
+  .world:first-child .art { flex: 0 0 58%; }
+  .world:first-child .info { padding: 32px; }
+}
+
+.note { grid-column: 1 / -1; background: var(--panel); border-left: 6px solid var(--pink); padding: 18px; margin: 0; }
+
+/* ---------- how to play ---------- */
+.howto { margin-top: 72px; }
+.howto ol { margin: 0; padding-left: 1.4em; max-width: 44em; color: var(--soft); }
+.howto li { margin-bottom: 12px; padding-left: 6px; }
+.howto li::marker { color: var(--blossom); font-weight: 800; }
+.howto b { color: var(--text); }
+code { background: var(--panel); color: var(--mint); padding: 2px 6px; overflow-wrap: anywhere; }
+
+footer { border-top: 2px solid var(--line); padding: 24px; text-align: center; color: var(--soft); font-size: 13px; }
